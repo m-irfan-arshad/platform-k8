@@ -16,7 +16,7 @@ spec:
     - --writeErrorPath=gs://${ERROR_BUCKET}/write/write_error.txt
     - --mappingErrorPath=gs://${ERROR_BUCKET}/mapping/mapping_error.txt
     - --mappingPath=gs://${MAPPING_BUCKET}/mapping/mapping_configs/hl7v2_fhir_r4/configurations/mapping.textproto
-    - --fhirStore=projects/${PROJECT}/locations/${LOCATION}/datasets/${DATASET_ID}/fhirStores/${FHIR_STORE_ID}
+    - --fhirStore=projects/${PROJECT_ID}/locations/${LOCATION}/datasets/${DATASET_ID}/fhirStores/${FHIR_STORE_ID}
     - --runner=DataflowRunner
     - --region=${REGION}
     - --project=${PROJECT_ID}
