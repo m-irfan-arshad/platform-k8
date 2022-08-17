@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   labels:
-   run: dataflow-pipeline
+    run: dataflow-pipeline
   name: dataflow-pipeline
 spec:
   containers:
@@ -11,15 +11,15 @@ spec:
     - /usr/local/openjdk-11/bin/java
     - -jar
     - /root/converter-0.1.0-all.jar
-    - --pubSubSubscription=projects/medtel-349114/subscriptions/hl7topic
+    - --pubSubSubscription=projects/${PROJECT_ID}/subscriptions/${HL7_SUB}
     - --readErrorPath=gs://${ERROR_BUCKET}/read/read_error.txt
     - --writeErrorPath=gs://${ERROR_BUCKET}/write/write_error.txt
     - --mappingErrorPath=gs://${ERROR_BUCKET}/mapping/mapping_error.txt
     - --mappingPath=gs://${MAPPING_BUCKET}/mapping/mapping_configs/hl7v2_fhir_r4/configurations/mapping.textproto
-    - --fhirStore=projects/medtel-349114/locations/us-east4/datasets/datastore/fhirStores/fhirstore
+    - --fhirStore=projects/${PROJECT}/locations/${LOCATION}/datasets/${DATASET_ID}/fhirStores/${FHIR_STORE_ID}
     - --runner=DataflowRunner
-    - --region=us-east4
-    - --project=medtel-349114
+    - --region=${REGION}
+    - --project=${PROJECT_ID}
     image: us-docker.pkg.dev/qwiklabs-resources/healthcare-qwiklabs-resources/dataflow-pipeline:v0.01
     imagePullPolicy: Always
     name: dataflow-pipeline
