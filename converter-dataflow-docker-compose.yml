@@ -1,0 +1,28 @@
+cat <<EOF | kubectl replace --force -f -
+apiVersion: v1
+kind: Pod
+metadata:
+labels:
+  run: dataflow-pipeline
+name: dataflow-pipeline
+spec:
+containers:
+  - command:
+      - /usr/local/openjdk-11/bin/java
+      - -jar
+      - /root/converter-0.1.0-all.jar
+      - --pubSubSubscription=projects/medtel-349114/subscriptions/hl7subscription
+      - --readErrorPath=gs://medtel-349114-df-pipeline/error/read/
+      - --writeErrorPath=gs://medtel-349114-df-pipeline/error/write/
+      - --mappingErrorPath=gs://medtel-349114-df-pipeline/error/mapping/
+      - --mappingPath=gs://medtel-349114-df-pipeline/mapping/mapping_configs/hl7v2_fhir_r4/configurations/main.textproto
+      - --fhirStore=projects/medtel-349114/locations/us-east4/datasets/datastore/fhirStores/fhirstore
+      - --runner=DataflowRunner
+      - --region=us-east4
+      - --project=medtel-349114
+      - --subnetwork=regions/us-east4/subnetworks/default
+    image: us-docker.pkg.dev/qwiklabs-resources/healthcare-qwiklabs-resources/dataflow-pipeline:v0.01
+    imagePullPolicy: Always
+    name: dataflow-pipeline
+restartPolicy: Never
+EOF

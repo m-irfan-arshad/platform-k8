@@ -1,0 +1,26 @@
+cat <<EOF | kubectl apply -f -
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: simhospital-deployment
+spec:
+ replicas: 1
+ selector:
+   matchLabels:
+     app: simhospital
+ template:
+   metadata:
+     labels:
+       app: simhospital
+   spec:
+     containers:
+       - name: simhospital
+         imagePullPolicy: Always
+         image: us-docker.pkg.dev/qwiklabs-resources/healthcare-qwiklabs-resources/simhospital:latest
+         ports:
+           - containerPort: 8000
+             protocol: TCP
+             name: "port"
+         command: ["/health/simulator"]
+         args: ["-output=mllp","-mllp_destination=$(kubectl get svc | grep mllp-adapter |awk {print'$4'}):2575"]
+EOF
