@@ -13,7 +13,7 @@ env:
 
 jobs:
   setup-and-deploy:
-    name: Setup and Deploy
+    name: Setup-and-Deploy
     runs-on: ubuntu-latest
 
     # Add "id-token" with the intended permissions.
