@@ -12,7 +12,7 @@ env:
   DEPLOYMENT_NAME: mllp-adapter-service-163
 
 jobs:
-  setup-and-deploy:
+  setup-build-publish-deploy:
     name: Setup, and Deploy
     runs-on: ubuntu-latest
 
