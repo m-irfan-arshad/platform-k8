@@ -7,14 +7,14 @@ on:
 
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
-  GKE_CLUSTER: hl7-fhir-gke   # TODO: update to cluster name
-  GKE_ZONE: us-east4	   # TODO: update to cluster zone
-  DEPLOYMENT_NAME: mllp-adapter-service-163 # TODO: update deployment name if changed in deployment.yaml
+  GKE_CLUSTER: hl7-fhir-gke
+  GKE_ZONE: us-east4
+  DEPLOYMENT_NAME: mllp-adapter-service-163
 
 jobs:
   setup-and-deploy:
-     name: Setup and Deploy
-     runs-on: ubuntu-latest
+    name: Setup and Deploy
+    runs-on: ubuntu-latest
 
     # Add "id-token" with the intended permissions.
     permissions:
