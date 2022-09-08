@@ -13,7 +13,6 @@ env:
 
 jobs:
   setup-and-deploy:
-   run:
      name: Setup and Deploy
      runs-on: ubuntu-latest
 
