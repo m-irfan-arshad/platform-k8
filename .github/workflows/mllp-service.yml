@@ -8,34 +8,21 @@ on:
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
-  GKE_ZONE: us-east4
+  GKE_ZONE: us-east4-a
   DEPLOYMENT_NAME: mllp-adapter-service-163
 
 jobs:
   setup-and-deploy:
-    name: Setup and Deploy
+    name: Setup, and Deploy
     runs-on: ubuntu-latest
-
-     # Add "id-token" with the intended permissions.
-    permissions:
-      contents: 'read'
-      id-token: 'write'
 
     steps:
     - name: Checkout
       uses: actions/checkout@v3
 
-     # Configure Workload Identity Federation and generate an access token.
-     ##- id: 'auth'
-     ##  name: 'Authenticate to Google Cloud'
-     ##  uses: 'google-github-actions/auth@v0'
-     ##  with:
-     ##   workload_identity_provider: 'projects/123456789/locations/global/workloadIdentityPools/my-pool/providers/my-provider'
-     ##   service_account: 'my-service-account@my-project.iam.gserviceaccount.com'
-
-      # Alternative option - authentication via credentials json
+    # Alternative option - authentication via credentials json
      - id: 'auth'
-       uses: 'google-github-actions/auth@v0'
+     - uses: 'google-github-actions/auth@v0'
        with:
          credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
 
