@@ -1,4 +1,4 @@
-name: Deploy MLLP Adopter app to GKE
+ name: Deploy MLLP Adopter app to GKE
 
 on:
   push:
