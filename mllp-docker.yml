@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
- name: mllp-adapter-deployment
+ name: mllp-adapter-deployment-163
 spec:
  replicas: 1
  selector:
    matchLabels:
-     app: mllp-adapter
+     app: mllp-adapter-163
  template:
    metadata:
      labels:
-       app: mllp-adapter
+       app: mllp-adapter-163
    spec:
      containers:
        - name: mllp-adapter
@@ -33,7 +33,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
- name: mllp-adapter-service
+ name: mllp-adapter-service-163
  annotations:
    cloud.google.com/load-balancer-type: "Internal"
 spec:
