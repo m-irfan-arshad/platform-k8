@@ -16,7 +16,7 @@ jobs:
     name: deploy
     runs-on: ubuntu-latest
 
-   steps:
+    steps:
       - name: Checkout
         uses: actions/checkout@v3
 
@@ -27,15 +27,15 @@ jobs:
          credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
 
     # Setup gcloud CLI
-    - name: Set up Cloud SDK
-      uses: google-github-actions/setup-gcloud@v0
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v0
 
     # Get the GKE credentials so we can deploy to the cluster
-    - run: |-
-        gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
+      - run: |-
+            gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
     # Deploy sample image to the GKE cluster
-    - name: Deploy
-      run: |-
+      - name: Deploy
+        run: |-
         kubectl apply -f mllp-docker.yml
         kubectl rollout status deployment/$DEPLOYMENT_NAME
         kubectl get services -o wide
