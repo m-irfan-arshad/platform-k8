@@ -11,7 +11,7 @@ env:
   GKE_ZONE: us-east4-a
   DEPLOYMENT_NAME: mllp-adapter-service-163
 
-jobs:
+job:
   setup-build-publish-deploy:
     name: setup and deploy
     runs-on: ubuntu-latest
