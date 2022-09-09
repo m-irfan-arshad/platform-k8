@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
- name: mllp-adapter-deployment-163
+ name: mllp-adapter-deployment
 spec:
  replicas: 1
  selector:
@@ -13,7 +13,7 @@ spec:
        app: mllp-adapter
    spec:
      containers:
-       - name: mllp-adapter-163
+       - name: mllp-adapter
          imagePullPolicy: Always
          image: gcr.io/cloud-healthcare-containers/mllp-adapter
          ports:
@@ -23,24 +23,22 @@ spec:
          command:
            - "/usr/mllp_adapter/mllp_adapter"
            - "--port=2575"
-           - "--hl7_v2_project_id=${PROJECT_ID}"
-           - "--hl7_v2_location_id=${LOCATION}"
-           - "--hl7_v2_dataset_id=${DATASET_ID}"
-           - "--hl7_v2_store_id=${HL7_STORE_ID}"
+           - "--hl7_v2_project_id=mt-hp-s-dev-b7e1"
+           - "--hl7_v2_location_id=us-east4"
+           - "--hl7_v2_dataset_id=datastore"
+           - "--hl7_v2_store_id=hl7v2store"
            - "--api_addr_prefix=https://healthcare.googleapis.com:443/v1"
            - "--logtostderr"
            - "--receiver_ip=0.0.0.0"
-
 apiVersion: v1
 kind: Service
 metadata:
- name: mllp-adapter-service-163
+ name: mllp-adapter-service
  annotations:
    cloud.google.com/load-balancer-type: "Internal"
-   networking.gke.io/internal-load-balancer-allow-global-access: "true"
 spec:
  type: LoadBalancer
- loadBalancerIP: 10.150.0.7
+ loadBalancerIP: 10.150.128.51
  ports:
  - name: port
    port: 2575
