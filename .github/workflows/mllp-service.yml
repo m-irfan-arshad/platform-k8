@@ -13,8 +13,7 @@ env:
 
 jobs:
   setup-build-publish-deploy:
-    defaults:
-      run:
+  name: setup and deploy
     runs-on: ubuntu-latest
 
     steps:
