@@ -34,13 +34,9 @@ jobs:
       name: 'Authenticate to Google Cloud'
       uses: 'google-github-actions/auth@v0'
       with:
-        workload_identity_provider: 'projects/mt-hp-s-dev-b7e1/locations/global/workloadIdentityPools/my-pool/providers/my-provider'
-        service_account: 'mt-hp-s-dev-sa@mt-hp-s-dev-b7e1.iam.gserviceaccount.com'
-    # Alternative option - authentication via credentials json
-    ##- id: 'auth'
-    ##  uses: 'google-github-actions/auth@v0'
-    ##  with:
-    ##   credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+        token_format: 'access_token'
+        workload_identity_provider: workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
+        service_account: ${{ secrets.TF_SA}}
 
     # Setup gcloud CLI
     - name: Set up Cloud SDK
