@@ -15,12 +15,6 @@ jobs:
   setup_build:
     name: deploy
     runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v3
-      
-    # Add "id-token" with the intended permissions.
     permissions:
       contents: 'read'
       id-token: 'write'
@@ -29,13 +23,12 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v3
 
-    # Configure Workload Identity Federation and generate an access token.
     - id: 'auth'
       name: 'Authenticate to Google Cloud'
       uses: 'google-github-actions/auth@v0'
       with:
         token_format: 'access_token'
-        workload_identity_provider: workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
+        workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
         service_account: ${{ secrets.TF_SA}}
 
     # Setup gcloud CLI
