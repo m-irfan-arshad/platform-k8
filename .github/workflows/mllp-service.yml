@@ -29,7 +29,8 @@ jobs:
       with:
         token_format: 'access_token'
         workload_identity_provider: "projects/mt-hp-s-dev-b7e1/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
-        service_account: ${{ secrets.TF_SA}}
+        service_account: mdtl-tf@mdtl-iac-pipeline-01.iam.gserviceaccount.com
+        #${{ secrets.TF_SA}}
 
     # Setup gcloud CLI
     - name: Set up Cloud SDK
