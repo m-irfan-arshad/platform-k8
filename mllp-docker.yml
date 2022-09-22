@@ -45,4 +45,4 @@ spec:
    targetPort: 2575
    protocol: TCP
  selector:
-   app: mllp-adapter-deployment-163
+   app: mllp-adapter
