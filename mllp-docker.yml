@@ -6,11 +6,11 @@ spec:
  replicas: 1
  selector:
    matchLabels:
-     app: mllp-adapter-163
+     app: mllp-adapter-deployment-163
  template:
    metadata:
      labels:
-       app: mllp-adapter-163
+       app: mllp-adapter-deployment-163
    spec:
      containers:
        - name: mllp-adapter
@@ -33,7 +33,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
- name: mllp-adapter-service-163
+ name: mllp-adapter-deployment-163-service-163
  annotations:
    cloud.google.com/load-balancer-type: "Internal"
 spec:
@@ -45,4 +45,4 @@ spec:
    targetPort: 2575
    protocol: TCP
  selector:
-   app: mllp-adapter-163
+   app: mllp-adapter-deployment-163
