@@ -43,5 +43,5 @@ jobs:
     - name: Deploy
       run: |-
         kubectl apply -f mllp-docker.yml
-        kubectl rollout status deployment/$DEPLOYMENT_NAME
+        kubectl rollout status deployment/$DEPLOYMENT_NAME-service
         kubectl get services -o wide
