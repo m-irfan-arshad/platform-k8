@@ -28,8 +28,8 @@ jobs:
       uses: 'google-github-actions/auth@v0'
       with:
         token_format: 'access_token'
-        workload_identity_provider: "projects/mt-hp-s-dev-b7e1/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
-        service_account: mdtl-tf@mdtl-iac-pipeline-01.iam.gserviceaccount.com
+        workload_identity_provider: "projects/1016022223618/locations/global/workloadIdentityPools/mt-hp-s-dev/*"
+        service_account: github-actions-bot@mt-hp-s-dev-b7e1.iam.gserviceaccount.com
         #${{ secrets.TF_SA}}
 
     # Setup gcloud CLI
