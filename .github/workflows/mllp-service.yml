@@ -43,6 +43,5 @@ jobs:
     - name: Deploy
       run: |-
         kubectl delete service "$DEPLOYMENT_NAME"-service
-        #kubectl delete service mllp-adapter-deployment-163-service
         kubectl apply -f mllp-docker.yml
         kubectl get services
