@@ -9,7 +9,7 @@ env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
-  DEPLOYMENT_NAME: mllp-adapter-service-163
+  DEPLOYMENT_NAME: mllp-adapter-deployment-163
 
 jobs:
   setup_build:
