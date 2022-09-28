@@ -9,7 +9,7 @@ env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
-  DEPLOYMENT_NAME: mllp-adapter-deployment-1
+  DEPLOYMENT_NAME: dataflow-job-164
 
 jobs:
   setup_build:
@@ -37,8 +37,8 @@ jobs:
       uses: google-github-actions/setup-gcloud@v0
 
     # Get the GKE credentials so we can deploy to the cluster
-    - run: |-
-          gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
+    #- run: |-
+          #gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
     # Deploy sample image to the GKE cluster
     - name: Deploy
       run: |-
