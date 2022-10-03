@@ -1,4 +1,4 @@
-name: Deploy MLLP Adopter app to GKE
+name: Deploy MLLP Adopter app to GKE Cluster
 
 on:
   push:
@@ -9,18 +9,12 @@ env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
-  DEPLOYMENT_NAME: mllp-adapter-service-163
+  DEPLOYMENT_NAME: mllp-adapter-deployment-1
 
 jobs:
   setup_build:
     name: deploy
     runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v3
-      
-    # Add "id-token" with the intended permissions.
     permissions:
       contents: 'read'
       id-token: 'write'
@@ -29,14 +23,14 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v3
 
-    # Configure Workload Identity Federation and generate an access token.
     - id: 'auth'
       name: 'Authenticate to Google Cloud'
       uses: 'google-github-actions/auth@v0'
       with:
         token_format: 'access_token'
-        workload_identity_provider: workload_identity_provider: "projects/843125233393/locations/global/workloadIdentityPools/mt-gh-wif-pool-01/providers/mt-gh-provider-01"
-        service_account: ${{ secrets.TF_SA}}
+        workload_identity_provider: "projects/1016022223618/locations/global/workloadIdentityPools/mt-hp-s-dev/providers/mt-hp-s-dev"
+        service_account: github-actions-bot@mt-hp-s-dev-b7e1.iam.gserviceaccount.com
+        #${{ secrets.TF_SA}}
 
     # Setup gcloud CLI
     - name: Set up Cloud SDK
@@ -48,6 +42,6 @@ jobs:
     # Deploy sample image to the GKE cluster
     - name: Deploy
       run: |-
+        kubectl delete service mllp-adapter-deployment-1-service
         kubectl apply -f mllp-docker.yml
-        kubectl rollout status deployment/$DEPLOYMENT_NAME
-        kubectl get services -o wide
+        kubectl get services

@@ -1,0 +1,47 @@
+name: Deploy Data Flow Job on GCP
+
+on:
+  push:
+    branches:
+    - main
+
+env:
+  PROJECT_ID: ${{ secrets.GKE_PROJECT }}
+  GKE_CLUSTER: hl7-fhir-gke
+  GKE_ZONE: us-east4-a
+  DEPLOYMENT_NAME: dataflow-job-164
+
+jobs:
+  setup_build:
+    name: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+
+    - id: 'auth'
+      name: 'Authenticate to Google Cloud'
+      uses: 'google-github-actions/auth@v0'
+      with:
+        token_format: 'access_token'
+        workload_identity_provider: "projects/1016022223618/locations/global/workloadIdentityPools/mt-hp-s-dev/providers/mt-hp-s-dev"
+        service_account: github-actions-bot@mt-hp-s-dev-b7e1.iam.gserviceaccount.com
+        #${{ secrets.TF_SA}}
+
+    # Setup gcloud CLI
+    - name: Set up Cloud SDK
+      uses: google-github-actions/setup-gcloud@v0
+
+    # Get the GKE credentials so we can deploy to the cluster
+    - run: |-
+          gcloud container clusters get-credentials "$GKE_CLUSTER" --zone "$GKE_ZONE"
+    # Deploy sample image to the GKE cluster
+    - name: Deploy
+      run: |-
+        kubectl delete pod dataflow-pipeline-164
+        kubectl apply -f dataflow-job.yml
+        kubectl get services

@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
- name: mllp-adapter-deployment-163
+ name: mllp-adapter-deployment-1
 spec:
  replicas: 1
  selector:
    matchLabels:
-     app: mllp-adapter-163
+     app: mllp-adapter-deployment-1
  template:
    metadata:
      labels:
-       app: mllp-adapter-163
+       app: mllp-adapter-deployment-1
    spec:
      containers:
        - name: mllp-adapter
@@ -33,12 +33,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
- name: mllp-adapter-service-163
+ name: mllp-adapter-deployment-1-service
  annotations:
    cloud.google.com/load-balancer-type: "Internal"
 spec:
  type: LoadBalancer
- loadBalancerIP: 10.150.128.51
+ loadBalancerIP: 10.150.128.52
  ports:
  - name: port
    port: 2575
@@ -46,3 +46,4 @@ spec:
    protocol: TCP
  selector:
    app: mllp-adapter
+   
