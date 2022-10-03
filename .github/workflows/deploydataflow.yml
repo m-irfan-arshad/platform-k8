@@ -42,6 +42,6 @@ jobs:
     # Deploy sample image to the GKE cluster
     - name: Deploy
       run: |-
-        kubectl delete pod dataflow-pipeline-164
+        #kubectl delete pod dataflow-pipeline-164
         kubectl apply -f dataflow-job.yml
         kubectl get services
