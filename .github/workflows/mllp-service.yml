@@ -42,6 +42,6 @@ jobs:
     # Deploy sample image to the GKE cluster
     - name: Deploy
       run: |-
-        kubectl delete service mllp-adapter-deployment-1-service
+       # kubectl delete service mllp-adapter-deployment-1-service
         kubectl apply -f mllp-docker.yml
         kubectl get services
