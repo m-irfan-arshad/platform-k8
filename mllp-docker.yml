@@ -46,3 +46,4 @@ spec:
    protocol: TCP
  selector:
    app: mllp-adapter
+   
