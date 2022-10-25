@@ -9,7 +9,7 @@ env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
   GKE_CLUSTER: hl7-fhir-gke
   GKE_ZONE: us-east4-a
-  DEPLOYMENT_NAME: dataflow-job-164
+  DEPLOYMENT_NAME: dataflow-job
 
 jobs:
   setup_build:
@@ -42,6 +42,5 @@ jobs:
     # Deploy sample image to the GKE cluster
     - name: Deploy
       run: |-
-        kubectl delete pod dataflow-pipeline-164
         kubectl apply -f dataflow-job.yml
         kubectl get services
